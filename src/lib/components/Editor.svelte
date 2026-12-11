@@ -342,7 +342,7 @@
           (!!base && content === baseContent && summary === baseSummary) ||
           !d ||
           (!data.base && availability !== "available")}
-        >{i18n.t("common.sign_and_submit_revision")}</button
+        >{i18n.t("common.save")}</button
       >
     </div>
   </fieldset>
