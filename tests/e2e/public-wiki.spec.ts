@@ -137,9 +137,7 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
     );
     await page.getByRole("link", { name: "Create article" }).first().click();
     await page.getByLabel("Title (required)").fill("Draft");
-    await expect(
-      page.getByRole("button", { name: "Sign and submit Revision" }),
-    ).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Save" })).toBeDisabled();
     assert.match(
       await page.content(),
       /Waiting for a NIP-07 compatible signing extension/,
@@ -147,9 +145,7 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
     await page
       .getByText("This identifier is available.", { exact: false })
       .waitFor();
-    await expect(
-      page.getByRole("button", { name: "Sign and submit Revision" }),
-    ).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Save" })).toBeDisabled();
     await page.getByRole("link", { name: "NostrCoWiki" }).first().click();
     await page.getByRole("link", { name: "Create article" }).first().click();
     await page.getByLabel("Title (required)").fill("Draft");
@@ -157,9 +153,7 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
       .getByText("This identifier is available.", { exact: false })
       .waitFor();
     await page.waitForTimeout(3200);
-    await expect(
-      page.getByRole("button", { name: "Sign and submit Revision" }),
-    ).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Save" })).toBeDisabled();
     await page.exposeFunction("signForTest", signer.signEvent);
     await page.evaluate(() => {
       globalThis.nostr = {
@@ -236,9 +230,7 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
         await route.continue();
       }
     });
-    await page
-      .getByRole("button", { name: "Sign and submit Revision" })
-      .click();
+    await page.getByRole("button", { name: "Save" }).click();
     const unconfirmed = page.getByText(
       "Unable to check publication right now",
       { exact: false },
@@ -288,7 +280,7 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
       "",
     );
     const submitButton = page.getByRole("button", {
-      name: "Sign and submit Revision",
+      name: "Save",
     });
     await expect(submitButton).toBeDisabled();
     await page.getByLabel("Edit summary (optional)").fill("Metadata alone");
@@ -321,9 +313,7 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
         throw new Error("Declined");
       };
     });
-    await page
-      .getByRole("button", { name: "Sign and submit Revision" })
-      .click();
+    await page.getByRole("button", { name: "Save" }).click();
     await page.getByText("Signing was declined", { exact: false }).waitFor();
     await expect(page.getByLabel("Djot source")).toHaveValue(
       "My preserved edit\n",
@@ -353,9 +343,7 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
     await expect(
       page.getByRole("link", { name: "View latest article in a new tab" }),
     ).toHaveAttribute("target", "_blank");
-    await page
-      .getByRole("button", { name: "Sign and submit Revision" })
-      .click();
+    await page.getByRole("button", { name: "Save" }).click();
     await page
       .getByRole("heading", { name: "Resolve the edit conflict" })
       .waitFor();
@@ -375,9 +363,7 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
       .fill("Draft summary");
     await expect(submitButton).toBeEnabled();
 
-    await page
-      .getByRole("button", { name: "Sign and submit Revision" })
-      .click();
+    await page.getByRole("button", { name: "Save" }).click();
     await page.waitForURL(base + articlePath);
     await page
       .getByRole("heading", { name: "日本語 Article", exact: true })
@@ -402,9 +388,7 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
       `${firstCommit} の本文を復元`,
     );
     // This button becomes enabled only after the editor has mounted and detected the signer.
-    await expect(
-      page.getByRole("button", { name: "署名して Revision を投稿" }),
-    ).toBeEnabled();
+    await expect(page.getByRole("button", { name: "保存" })).toBeEnabled();
     await page.locator("#edit-summary").fill("My restoration note");
     await page.getByLabel("表示言語", { exact: true }).selectOption("en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -419,17 +403,13 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
       (await publish(d, "A newer edit during restoration", restoreBase)).type,
       "accepted",
     );
-    await page
-      .getByRole("button", { name: "Sign and submit Revision" })
-      .click();
+    await page.getByRole("button", { name: "Save" }).click();
     await page
       .getByRole("button", { name: "Use this Commit as base" })
       .waitFor();
     await expect(page.getByLabel("Djot source")).toHaveValue(first.content);
     await page.getByRole("button", { name: "Use this Commit as base" }).click();
-    await page
-      .getByRole("button", { name: "Sign and submit Revision" })
-      .click();
+    await page.getByRole("button", { name: "Save" }).click();
     await page.waitForURL(base + articlePath);
     assert.match(await page.content(), /First source/);
     const history = await db.exec<{ data: string }>(
@@ -542,9 +522,7 @@ test("public Wiki browser flow uses real Workers, signing, Relay acceptance and 
     await page.goto(base + "/new");
     await page.getByLabel("Title (required)").fill("Ranking");
     await page.getByText("This URL is unavailable.").waitFor();
-    await expect(
-      page.getByRole("button", { name: "Sign and submit Revision" }),
-    ).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Save" })).toBeDisabled();
     await expect(page.locator('a[href="/wiki/ranking"]')).toHaveCount(0);
     // Track actual browser connections to check resubscription and route cleanup.
     readerContext = await browser.newContext({
