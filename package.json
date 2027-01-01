@@ -50,7 +50,7 @@
     "nip07-awaiter": "^1.1.0",
     "nostr-tools": "^2.26.0",
     "sanitize-html": "^2.18.1",
-    "sveltekit-i18n": "^3.4.1"
+    "sveltekit-i18n": "^3.6.0"
   },
   "imports": {
     "#lib/*": "./src/lib/*"
